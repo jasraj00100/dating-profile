@@ -39,12 +39,7 @@ export default function ProfileCard() {
         <button className="btn star">⭐</button>
       </div>
 
-      {/* === LINK === */}
-      <a
-        
-      >
-        
-      </a>
+
 
     </div>
   );
