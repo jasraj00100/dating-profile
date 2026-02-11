@@ -1,0 +1,176 @@
+/* ============================
+   PROFILE CARD FULL CSS
+============================ */
+
+/* === CARD === */
+.card {
+  width: 340px;
+  padding: 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  text-align: center;
+  color: white;
+
+  /* Entry Animation */
+  opacity: 0;
+  transform: scale(0.92) translateY(15px);
+  animation: popIn 0.7s ease forwards;
+
+  /* Hover Effect */
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+  z-index: 5;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 30px 70px rgba(255, 77, 109, 0.28);
+}
+
+/* === AVATAR (CLEAR FIXED) === */
+.avatar-wrapper {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  padding: 6px;
+
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  box-shadow: 0 0 18px rgba(255, 77, 109, 0.55);
+
+  animation: none; /* No blur glow */
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+
+  /* Make image sharper */
+  filter: contrast(1.15) brightness(1.08);
+}
+
+/* === NAME === */
+.card h2 {
+  margin: 10px 0 6px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* === SUBTITLE === */
+.subtitle {
+  opacity: 0.88;
+  margin-top: 6px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* === STATUS LINE === */
+.status {
+  margin-top: 8px;
+  font-size: 0.92rem;
+  color: #ff4d6d;
+  letter-spacing: 0.6px;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+/* === TAGS === */
+.tags {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+  font-size: 0.92rem;
+  opacity: 0.92;
+}
+
+.tags span {
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: 0.3s ease;
+}
+
+.tags span:hover {
+  background: rgba(255, 77, 109, 0.25);
+  transform: scale(1.05);
+}
+
+/* === BUTTONS / ACTIONS === */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.actions button {
+  border: none;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.actions button:hover {
+  transform: scale(1.12);
+}
+
+/* === LINK === */
+.lifestyle-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.95rem;
+  color: #ff758f;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.lifestyle-link:hover {
+  text-decoration: underline;
+}
+
+/* === ANIMATIONS === */
+@keyframes popIn {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+/* === MOBILE RESPONSIVE === */
+@media (max-width: 480px) {
+  .card {
+    width: 92%;
+    padding: 22px;
+  }
+
+  .avatar-wrapper {
+    width: 130px;
+    height: 130px;
+  }
+
+  .tags {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

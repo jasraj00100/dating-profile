@@ -1,0 +1,68 @@
+/* FULL-SCREEN HEART LAYER */
+.hearts-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* HEART BASE */
+.heart {
+  position: absolute;
+  bottom: -40px;
+  width: 14px;
+  height: 14px;
+  background: #ff4d6d;
+  transform: rotate(45deg);
+  animation: floatUp linear infinite;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 6px rgba(255, 77, 109, 0.8));
+}
+
+/* HEART SHAPE */
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #ff4d6d;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -7px;
+  left: 0;
+}
+
+.heart::after {
+  left: -7px;
+  top: 0;
+}
+
+/* RANDOMIZED POSITIONS + SPEED */
+.heart:nth-child(1) { left: 5%;  animation-duration: 10s; }
+.heart:nth-child(2) { left: 15%; animation-duration: 12s; }
+.heart:nth-child(3) { left: 30%; animation-duration: 9s; }
+.heart:nth-child(4) { left: 45%; animation-duration: 11s; }
+.heart:nth-child(5) { left: 60%; animation-duration: 13s; }
+.heart:nth-child(6) { left: 75%; animation-duration: 10s; }
+.heart:nth-child(7) { left: 90%; animation-duration: 12s; }
+
+/* FLOAT ANIMATION */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(45deg) scale(0.6);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-140vh) rotate(45deg) scale(1.4);
+    opacity: 0;
+  }
+}
